@@ -1,0 +1,235 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HOSPITAL | Sora no Hushi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <style>
+    :root{
+      --blue:#1f4fd8;
+      --blue-dark:#163aa5;
+      --green:#28a745;
+      --bg:#f3f6fb;
+      --card:#ffffff;
+      --muted:#6b7280;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      background:var(--bg);
+      color:#0f172a;
+    }
+    .wrap{
+      max-width:420px;
+      margin:0 auto;
+      padding:16px;
+    }
+    .header{
+      background:linear-gradient(180deg,var(--blue),var(--blue-dark));
+      color:#fff;
+      border-radius:14px;
+      padding:18px 16px 20px;
+      text-align:center;
+      margin-bottom:14px;
+    }
+    .header h1{
+      margin:0;
+      letter-spacing:.4px;
+      font-size:22px;
+      font-weight:800;
+    }
+    .header p{margin:6px 0 0; opacity:.9; font-size:12px}.card{
+  background:var(--card);
+  border-radius:14px;
+  padding:14px;
+  box-shadow:0 10px 25px rgba(2,8,23,.06);
+  margin-bottom:14px;
+}
+.field{margin-bottom:12px}
+.label{
+  font-weight:700;
+  font-size:12px;
+  margin-bottom:6px;
+  color:#0f172a;
+}
+.input, .select, .textarea{
+  width:100%;
+  border:1px solid #e5e7eb;
+  border-radius:10px;
+  padding:10px 12px;
+  font-size:14px;
+  outline:none;
+  background:#fff;
+}
+.textarea{min-height:86px; resize:vertical}
+.input:focus, .select:focus, .textarea:focus{border-color:#9db2ff}
+
+.actions{display:grid; grid-template-columns:1fr; gap:10px}
+.btn{
+  border:0;
+  border-radius:12px;
+  padding:12px 14px;
+  font-weight:800;
+  color:#fff;
+  cursor:pointer;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+}
+.btn.blue{background:var(--blue)}
+.btn.blue:hover{background:var(--blue-dark)}
+.btn.green{background:var(--green)}
+
+/* PREVIEW */
+.preview-wrap{margin-top:12px}
+.atestado{
+  position:relative;
+  background:#fff;
+  border-radius:14px;
+  padding:18px 16px 22px;
+  box-shadow:0 10px 25px rgba(2,8,23,.06);
+  overflow:hidden;
+}
+.atestado .top{
+  text-align:center;
+  margin-bottom:12px;
+}
+.atestado .top h2{margin:0; font-size:20px; letter-spacing:.4px}
+.atestado .top small{color:var(--muted)}
+
+.wm{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  pointer-events:none;
+  opacity:.06;
+  font-weight:900;
+  font-size:44px;
+  transform:rotate(-18deg);
+  color:#0f172a;
+  white-space:nowrap;
+}
+}
+.row{display:flex; gap:8px; align-items:flex-start; margin:8px 0}
+.row b{min-width:96px}
+.sep{height:1px; background:#e5e7eb; margin:10px 0}
+
+.sign{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  margin-top:18px;
+}
+.sign .line{width:220px; height:1px; background:#111827; margin-bottom:4px}
+.sign .name{
+  font-family:'Great Vibes', cursive;
+  font-size:26px;
+  line-height:1;
+}
+
+.hint{font-size:11px; color:var(--muted); margin-top:6px}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="header">
+      <h1>HOSPITAL | Sora no Hushi</h1>
+      <p>GERADOR DE ATESTADO MÉDICO</p>
+    </div><div class="card">
+  <div class="field">
+    <div class="label">Nome do Paciente</div>
+    <input id="paciente" class="input" placeholder="Digite o nome completo do paciente" />
+  </div>
+  <div class="field">
+    <div class="label">Diagnóstico</div>
+    <textarea id="diagnostico" class="textarea" placeholder="Descreva o diagnóstico médico"></textarea>
+  </div>
+  <div class="field">
+    <div class="label">Descrição do Atestado</div>
+    <textarea id="descricao" class="textarea" placeholder="Descreva o motivo e recomendações"></textarea>
+  </div>
+  <div class="field">
+    <div class="label">Dias de Atestado</div>
+    <select id="dias" class="select"></select>
+  </div>
+  <div class="field">
+    <div class="label">Data de Emissão</div>
+    <input id="data" type="date" class="input" />
+  </div>
+  <div class="field">
+    <div class="label">Assinatura do Médico</div>
+    <input id="medico" class="input" placeholder="Nome do médico responsável" />
+  </div>
+  <div class="actions">
+    <button class="btn blue" id="gerar">Gerar Atestado</button>
+    <button class="btn green" id="baixar">Baixar</button>
+  </div>
+  <div class="hint">Pré‑visualização fiel ao documento final. Download em PNG.</div>
+</div>
+
+<div class="preview-wrap">
+  <div id="preview" class="atestado">
+    <div class="wm">SORA NO HUSHI</div>
+    <div class="top">
+      <h2>HOSPITAL | Sora no Hushi</h2>
+      <small>Excelência em cuidados médicos</small>
+    </div>
+    <div class="sep"></div>
+    <div class="row"><b>Paciente:</b><span id="p_paciente">—</span></div>
+    <div class="row"><b>Diagnóstico:</b><span id="p_diagnostico">—</span></div>
+    <div class="row"><b>Descrição:</b><span id="p_descricao">—</span></div>
+    <div class="row"><b>Dias de afastamento:</b><span id="p_dias">—</span></div>
+    <div class="row"><b>Data de emissão:</b><span id="p_data">—</span></div>
+    <div class="sign">
+      <div class="line"></div>
+      <div class="name" id="p_medico">—</div>
+    </div>
+  </div>
+</div>
+
+  </div>  <script>
+    // Dias: Indeterminado + 1 a 30
+    const sel = document.getElementById('dias');
+    const opt0 = document.createElement('option');
+    opt0.value = 'Indeterminado'; opt0.textContent = 'Indeterminado';
+    sel.appendChild(opt0);
+    for(let i=1;i<=30;i++){ const o=document.createElement('option'); o.value=i; o.textContent=i+' dia'+(i>1?'s':''); sel.appendChild(o); }
+
+    // Data de hoje
+    const today = new Date();
+    const iso = today.toISOString().split('T')[0];
+    const dataInput = document.getElementById('data');
+    dataInput.value = iso;
+
+    function fmtDate(iso){
+      if(!iso) return '—';
+      const [y,m,d]=iso.split('-');
+      return `${d}/${m}/${y}`;
+    }
+
+    // Gerar preview
+    document.getElementById('gerar').onclick = ()=>{
+      document.getElementById('p_paciente').textContent = document.getElementById('paciente').value || '—';
+      document.getElementById('p_diagnostico').textContent = document.getElementById('diagnostico').value || '—';
+      document.getElementById('p_descricao').textContent = document.getElementById('descricao').value || '—';
+      document.getElementById('p_dias').textContent = sel.value || '—';
+      document.getElementById('p_data').textContent = fmtDate(dataInput.value);
+      document.getElementById('p_medico').textContent = document.getElementById('medico').value || '—';
+    };
+
+    // Baixar PNG
+    document.getElementById('baixar').onclick = async ()=>{
+      const node = document.getElementById('preview');
+      const canvas = await html2canvas(node, {scale:2, backgroundColor:'#ffffff'});
+      const link = document.createElement('a');
+      link.download = 'atestado_sora_no_hushi.png';
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    };
+  </script></body>
+</html>
